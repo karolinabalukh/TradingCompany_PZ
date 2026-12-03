@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="Обліковий запис створено. Увійдіть зі своїм логіном і паролем." xml:space="preserve">
+    <value>Your account has been created. Log in with your username and password.</value>
+  </data>
+
+	<data name="Неправильний логін або пароль." xml:space="preserve">
+    <value>Incorrect username or password.</value>
+  </data>
+
+	<data name="Вітаємо, {0}!" xml:space="preserve">
+    <value>Welcome, {0}!</value>
+  </data>
+
+	<data name="Неправильний логін або ключове слово." xml:space="preserve">
+    <value>Incorrect username or secret word.</value>
+  </data>
+
+	<data name="Пароль змінено. Увійдіть з новим паролем." xml:space="preserve">
+    <value>Your password has been changed. Log in with your new password.</value>
+  </data>
+
+	<data name="Ви вийшли із системи." xml:space="preserve">
+    <value>You have been logged out.</value>
+  </data>
+
+	<data name="Значення «{0}» є некоректним." xml:space="preserve">
+    <value>The value '{0}' is invalid.</value>
+  </data>
+
+	<data name="Поле «{0}» є обов’язковим." xml:space="preserve">
+    <value>The field '{0}' is required.</value>
+  </data>
+
+	<data name="Поле «{0}» має містити число." xml:space="preserve">
+    <value>The field '{0}' must be a number.</value>
+  </data>
+
+	<data name="Значення «{0}» не є допустимим для поля «{1}»." xml:space="preserve">
+    <value>The value '{0}' is not valid for '{1}'.</value>
+  </data>
+
+</root>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>0dc24870-dbd2-4a09-b276-63a1808c86fa</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="16.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\shopBL\shopBL.csproj" />
+    <ProjectReference Include="..\shopDAL\shopDAL_EF.csproj" />
+    <ProjectReference Include="..\shopDTO\shopDTO.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -45,9 +45,6 @@ namespace shopTests
             _repository = new ProductRepository(_context);
         }
 
-
-
-
         [TearDown]
         public void TearDown()
         {
@@ -57,12 +54,31 @@ namespace shopTests
 
         [Test]
         [Category("Read")]
-        [Description("метод getAll повертає всі записи з бази")]
         public void GetAll_ReturnsAllProducts()
         {
             var result = _repository.getAll().ToList();
             Assert.That(result, Has.Count.EqualTo(2));
             Assert.That(result[0].ProductName, Is.EqualTo("Тестовий Ноутбук"));
+        }
+
+        [Test]
+        [Category("Read")]
+        public void GetById_ExistingId_ReturnsProduct()
+        {
+            var result = _repository.getById(1);
+            Assert.Multiple(() =>
+            {
+                Assert.That(result, Is.Not.Null);
+                Assert.That(result.ProductName, Is.EqualTo("Тестовий Ноутбук"));
+            });
+        }
+
+        [Test]
+        [Category("Read")]
+        public void GetById_NonExistingId_ReturnsNull()
+        {
+            var result = _repository.getById(999);
+            Assert.That(result, Is.Null, "Пошук за неіснуючим ID має повертати null");
         }
 
         [Test]
@@ -90,8 +106,21 @@ namespace shopTests
         }
 
         [Test]
+        [Category("Update")]
+        public void Update_ExistingProduct_SavesChanges()
+        {
+            var product = _repository.getById(1);
+            product.Price = 25000;
+
+            _repository.update(product);
+
+            var updatedProduct = _context.TblProducts.Find(1);
+            Assert.That(updatedProduct.Price, Is.EqualTo(25000), "Ціна товару мала оновитися");
+        }
+
+        [Test]
         [Category("Delete")]
-        public void Delete_RemovesProductFromDatabase()
+        public void Delete_ExistingId_RemovesProductFromDatabase()
         {
             _repository.delete(1);
             var allProducts = _context.TblProducts.ToList();
@@ -102,6 +131,16 @@ namespace shopTests
                 Assert.That(allProducts, Has.Count.EqualTo(1));
                 Assert.That(deletedProduct, Is.Null);
             });
+        }
+
+        [Test]
+        [Category("Delete")]
+        public void Delete_NonExistingId_DoesNotChangeCount()
+        {
+            _repository.delete(999);
+            var allProducts = _context.TblProducts.ToList();
+
+            Assert.That(allProducts, Has.Count.EqualTo(2), "Кількість товарів не повинна змінитись при спробі видалити неіснуючий ID");
         }
     }
 }

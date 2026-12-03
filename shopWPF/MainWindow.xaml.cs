@@ -1,6 +1,6 @@
 ﻿using shopViewModels;
 using System.Windows;
-using Microsoft.Extensions.DependencyInjection; 
+using Microsoft.Extensions.DependencyInjection;
 
 namespace shopWPF
 {
@@ -14,8 +14,8 @@ namespace shopWPF
             viewModel.OnOpenLogin = () =>
             {
                 var loginWindow = App.Services.GetRequiredService<LoginWindow>();
-                loginWindow.Owner = this;
-                loginWindow.ShowDialog();
+                loginWindow.Owner = this; 
+                loginWindow.ShowDialog(); 
             };
         }
     }

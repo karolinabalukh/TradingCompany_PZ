@@ -9,6 +9,8 @@
     </Window.InputBindings>
 
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+
         <DataTemplate x:Key="ProductItemTemplate">
             <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="15" Margin="5" Background="White">
                 <Grid>
@@ -36,14 +38,39 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Border Background="White" Padding="15" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+        
+        <Border Grid.Row="0" Background="White" Padding="15" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
             <Grid>
                 <TextBlock Text="{Binding WelcomeMessage}" FontSize="22" FontWeight="Bold" 
                    Foreground="#333333" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-                <Button Content="Увійти / Реєстрація" Command="{Binding OpenLoginCommand}" 
-                HorizontalAlignment="Right" Background="#D4849A" Foreground="White" 
-                Padding="15,5" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+                
+                <Button Content="Увійти / Реєстрація" 
+                        Command="{Binding OpenLoginCommand}" 
+                        Visibility="{Binding IsGuest, Converter={StaticResource BoolToVisibility}}"
+                        HorizontalAlignment="Right" Background="#D4849A" Foreground="White" 
+                        Padding="15,5" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
+
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVisibility}}">
+
+                    <TextBlock Text="{Binding ActiveUserName}" 
+                               FontSize="16" 
+                               FontWeight="Bold" 
+                               Margin="0,0,15,0" 
+                               VerticalAlignment="Center"/>
+
+                    <Button Content="Вийти" 
+                            Command="{Binding LogoutCommand}" 
+                            Background="#D4849A" 
+                            Foreground="White" 
+                            Padding="15,5" 
+                            FontWeight="Bold" 
+                            BorderThickness="0" 
+                            Cursor="Hand"/>
+
+                </StackPanel>
             </Grid>
         </Border>
 

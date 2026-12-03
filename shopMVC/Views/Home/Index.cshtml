@@ -1,0 +1,52 @@
+﻿@model List<shopMVC.Models.ProductDisplayViewModel>
+
+@{
+    ViewData["Title"] = Localizer["Каталог товарів"].Value;
+}
+
+<h1 class="h2 fw-semibold mb-4">
+    @Localizer["Каталог товарів"]
+</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-light border">
+        @Localizer["У каталозі поки немає товарів."]
+    </div>
+}
+else
+{
+    <div class="row g-4">
+
+        @foreach (var product in Model)
+        {
+            <div class="col-sm-6 col-lg-4">
+
+                <div class="card h-100 rounded-3">
+
+                    <div class="card-body p-4 d-flex flex-column">
+
+                        <h2 class="h5 fw-semibold mb-2">
+                            @product.ProductName
+                        </h2>
+
+                        <p class="text-muted fs-6 mb-4">
+                            @Localizer["В наявності {0} шт.", product.QuantityInStock]
+                        </p>
+
+                        <div class="mt-auto">
+
+                            <span class="fs-5 fw-semibold">
+                                @product.Price.ToString("N2")
+                            </span>
+
+                            <span class="text-muted">
+                                @Localizer["грн"]
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

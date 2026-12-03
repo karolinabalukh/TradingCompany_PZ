@@ -1,0 +1,146 @@
+﻿@using System.Globalization
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.Name">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Trading Company</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/shopMVC.styles.css"
+          asp-append-version="true" />
+</head>
+
+<body class="d-flex flex-column min-vh-100 bg-white">
+
+    <header class="border-bottom">
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-white py-3"
+             aria-label="@Localizer["Основна навігація"]">
+
+            <div class="container">
+
+                <a class="navbar-brand fw-bold text-dark fs-4 text-nowrap"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    Trading Company
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation"
+                        aria-expanded="false"
+                        aria-label="@Localizer["Відкрити меню"]">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="mainNavigation">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2 gap-lg-3 py-2 py-lg-0">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link text-dark fs-6"
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                @Localizer["Каталог"]
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link text-dark fs-6"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+
+                                @Localizer["Конфіденційність"]
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <partial name="_SelectLanguagePartial" />
+
+                        </li>
+
+                        <partial name="_LoginPartial" />
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main role="main"
+          class="container flex-grow-1 py-4">
+
+        <partial name="_StatusMessage" />
+
+        @RenderBody()
+
+    </main>
+
+    <footer class="border-top py-4 mt-auto">
+
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <span class="text-muted">
+
+                &copy; 2026 Trading Company
+
+            </span>
+
+            <a class="text-muted text-decoration-none"
+               asp-controller="Home"
+               asp-action="Privacy">
+
+                @Localizer["Конфіденційність"]
+
+            </a>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

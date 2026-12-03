@@ -1,0 +1,47 @@
+﻿@model shopMVC.Models.StatusCodeViewModel
+
+@{
+    ViewData["Title"] = Model.IsNotFound
+        ? "Сторінку не знайдено"
+        : $"Помилка {Model.StatusCode}";
+}
+
+<div class="text-center py-5">
+
+    <h1 class="display-1 fw-bold text-primary">
+        @Model.StatusCode
+    </h1>
+
+    <h2 class="mb-3">
+        @ViewData["Title"]
+    </h2>
+
+    @if (Model.IsNotFound)
+    {
+        <p class="text-muted">
+            Сторінки <strong>@Model.OriginalPath</strong>
+            не існує.
+        </p>
+
+        <p class="text-muted">
+            Можливо, адресу введено з помилкою
+            або сторінку було видалено.
+        </p>
+    }
+    else
+    {
+        <p class="text-muted">
+            Не вдалося обробити запит.
+            Код помилки: @Model.StatusCode.
+        </p>
+    }
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary rounded-pill px-4 mt-3">
+
+        Повернутися до каталогу
+
+    </a>
+
+</div>

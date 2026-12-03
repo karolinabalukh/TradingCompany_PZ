@@ -8,6 +8,7 @@ namespace shopViewModels
     public partial class LoginViewModel : ObservableObject
     {
         private readonly IAuthService _authService;
+        private readonly IUserSession _userSession; 
 
         [ObservableProperty]
         private string _login = string.Empty;
@@ -21,9 +22,10 @@ namespace shopViewModels
         public Action OnOpenRegistration { get; set; } = null!;
         public Action OnOpenRecovery { get; set; } = null!;
 
-        public LoginViewModel(IAuthService authService)
+        public LoginViewModel(IAuthService authService, IUserSession userSession)
         {
             _authService = authService;
+            _userSession = userSession;
         }
 
         [RelayCommand]
@@ -37,8 +39,11 @@ namespace shopViewModels
                 return;
             }
 
-            if (_authService.Login(Login, password))
+            var user = _authService.Login(Login, password);
+
+            if (user != null)
             {
+                _userSession.Login(user);
                 ErrorMessage = null;
                 OnLoginSuccess?.Invoke();
             }

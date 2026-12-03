@@ -24,23 +24,27 @@ namespace shopBL_Tests
         }
 
         [Fact]
-        public void Login_ValidCredentials_ReturnsTrue()
+        public void Login_ValidCredentials_ReturnsUser()
         {
             var salt = Guid.NewGuid();
             var expectedHash = new byte[] { 1, 2, 3 };
+            var expectedUser = new TblUser { Login = "testUser", PasswordHash = expectedHash, PasswordSalt = salt };
 
             _mockRepo.Setup(r => r.GetByLogin("testUser"))
-                     .Returns(new TblUser { Login = "testUser", PasswordHash = expectedHash, PasswordSalt = salt });
+                     .Returns(expectedUser);
 
             _mockHasher.Setup(h => h.Verify("correctPassword", salt, expectedHash))
                        .Returns(true);
 
             var result = _authService.Login("testUser", "correctPassword");
-            Assert.True(result);
+
+            // Тепер перевіряємо, що повернувся об'єкт користувача, а не null
+            Assert.NotNull(result);
+            Assert.Equal("testUser", result.Login);
         }
 
         [Fact]
-        public void Login_InvalidPassword_ReturnsFalse()
+        public void Login_InvalidPassword_ReturnsNull()
         {
             var salt = Guid.NewGuid();
             var expectedHash = new byte[] { 1, 2, 3 };
@@ -52,7 +56,9 @@ namespace shopBL_Tests
                        .Returns(false);
 
             var result = _authService.Login("testUser", "wrongPassword");
-            Assert.False(result);
+
+            // При невірному паролі метод тепер повертає null
+            Assert.Null(result);
         }
 
         [Fact]

@@ -1,0 +1,52 @@
+﻿@using System.Security.Claims
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    var displayName = User.FindFirst(ClaimTypes.GivenName)?.Value
+                      ?? User.Identity?.Name
+                      ?? Localizer["Мій акаунт"].Value;
+
+    <li class="nav-item dropdown">
+        <button class="btn btn-outline-dark dropdown-toggle fs-6 px-3"
+                type="button"
+                id="accountMenu"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+            @displayName
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end"
+            aria-labelledby="accountMenu">
+            <li>
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post"
+                      class="m-0">
+                    <button type="submit"
+                            class="dropdown-item">
+                        @Localizer["Вийти"]
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="btn btn-outline-dark fs-6 px-3"
+           asp-controller="Account"
+           asp-action="Login">
+
+            @Localizer["Увійти"]
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="btn btn-dark fs-6 px-3"
+           asp-controller="Account"
+           asp-action="Register">
+            @Localizer["Реєстрація"]
+        </a>
+    </li>
+}

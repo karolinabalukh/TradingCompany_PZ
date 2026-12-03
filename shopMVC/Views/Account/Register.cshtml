@@ -1,0 +1,263 @@
+﻿@model shopMVC.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = Localizer["Реєстрація"].Value;
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-10 col-lg-8">
+        <div class="card rounded-3">
+            <div class="card-body p-4 p-lg-5">
+                <h1 class="h3 fw-semibold text-center mb-3">
+                    @Localizer["Реєстрація"]
+                </h1>
+                <p class="text-muted text-center mb-4">
+                    @Localizer["Стать, адреса та телефон необов’язкові. Решту полів потрібно заповнити."]
+                </p>
+                <form asp-controller="Account"
+                      asp-action="Register"
+                      method="post">
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"
+                         role="alert"></div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="Login" class="form-label">
+                                @Localizer["Логін"]
+                            </label>
+                            <input asp-for="Login"
+                                   class="form-control"
+                                   autocomplete="username" />
+
+                            <span asp-validation-for="Login"
+                                  class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+
+                            <label asp-for="FirstName" class="form-label">
+                                @Localizer["Ім’я"]
+                            </label>
+                            <input asp-for="FirstName"
+                                   class="form-control"
+                                   autocomplete="given-name" />
+
+                            <span asp-validation-for="FirstName"
+                                  class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="LastName" class="form-label">
+                                @Localizer["Прізвище"]
+                            </label>
+                            <input asp-for="LastName"
+                                   class="form-control"
+                                   autocomplete="family-name" />
+                            <span asp-validation-for="LastName"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label">
+                                @Localizer["Пароль"]
+                            </label>
+                            <input asp-for="Password"
+                                   class="form-control"
+                                   autocomplete="new-password" />
+                            <span asp-validation-for="Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label">
+                                @Localizer["Підтвердження пароля"]
+                            </label>
+                            <input asp-for="ConfirmPassword"
+                                   class="form-control"
+                                   autocomplete="new-password" />
+
+                            <span asp-validation-for="ConfirmPassword"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12">
+
+                            <label asp-for="SecretWord" class="form-label">
+                                @Localizer["Ключове слово для відновлення пароля"]
+                            </label>
+
+                            <input asp-for="SecretWord"
+                                   class="form-control"
+                                   autocomplete="off" />
+
+                            <span asp-validation-for="SecretWord"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label asp-for="Gender" class="form-label">
+                                @Localizer["Стать"]
+                            </label>
+
+                            <select asp-for="Gender" class="form-select">
+
+                                <option value="">
+                                    @Localizer["Не вказано"]
+                                </option>
+
+                                <option value="Жіноча">
+                                    @Localizer["Жіноча"]
+                                </option>
+
+                                <option value="Чоловіча">
+                                    @Localizer["Чоловіча"]
+                                </option>
+
+                                <option value="Інша">
+                                    @Localizer["Інша"]
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="Gender"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label asp-for="Phone" class="form-label">
+                                @Localizer["Телефон"]
+                            </label>
+
+                            <input asp-for="Phone"
+                                   class="form-control"
+                                   autocomplete="tel" />
+
+                            <span asp-validation-for="Phone"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label asp-for="Address" class="form-label">
+                                @Localizer["Адреса"]
+                            </label>
+
+                            <input asp-for="Address"
+                                   class="form-control"
+                                   autocomplete="street-address" />
+
+                            <span asp-validation-for="Address"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label asp-for="Email" class="form-label">
+                                @Localizer["Email"]
+                            </label>
+
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   autocomplete="email" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label asp-for="CardNumber" class="form-label">
+                                @Localizer["Номер банківської картки"]
+                            </label>
+
+                            <input asp-for="CardNumber"
+                                   type="text"
+                                   class="form-control"
+                                   inputmode="numeric"
+                                   maxlength="19"
+                                   placeholder="____ ____ ____ ____"
+                                   autocomplete="off" />
+
+                            <span asp-validation-for="CardNumber"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <div class="border-top pt-4 mt-3">
+
+                                <div class="row g-3">
+
+                                    <div class="col-sm-6">
+
+                                        <a asp-controller="Home"
+                                           asp-action="Index"
+                                           class="btn btn-outline-dark w-100 py-2">
+
+                                            @Localizer["До каталогу"]
+
+                                        </a>
+
+                                    </div>
+
+                                    <div class="col-sm-6">
+
+                                        <button type="submit"
+                                                class="btn btn-dark w-100 py-2">
+
+                                            @Localizer["Зареєструватися"]
+
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const cardInput = document.getElementById("CardNumber");
+
+        cardInput.addEventListener("input", function () {
+            const cursor = cardInput.selectionStart ?? cardInput.value.length;
+
+            const digitsBeforeCursor = cardInput.value
+                .slice(0, cursor)
+                .replace(/\D/g, "")
+                .length;
+
+            const digits = cardInput.value
+                .replace(/\D/g, "")
+                .slice(0, 16);
+
+            const groups = digits.match(/.{1,4}/g) ?? [];
+            cardInput.value = groups.join(" ");
+
+            const spacesBeforeCursor = Math.max(
+                0,
+                Math.floor((digitsBeforeCursor - 1) / 4)
+            );
+
+            const newCursor = Math.min(
+                digitsBeforeCursor + spacesBeforeCursor,
+                cardInput.value.length
+            );
+
+            cardInput.setSelectionRange(newCursor, newCursor);
+        });
+    </script>
+}

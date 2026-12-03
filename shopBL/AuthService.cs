@@ -5,6 +5,7 @@ using shopDTO;
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using shopDAL_EF.Mapping;
 
 namespace shopBL
 {
@@ -19,13 +20,20 @@ namespace shopBL
             _passwordHasher = passwordHasher;
         }
 
-        public bool Login(string login, string password)
+
+        public TblUser? Login(string login, string password) 
         {
             var user = _userRepository.GetByLogin(login);
-            if (user == null) return false;
+            if (user == null) return null;
 
-            return _passwordHasher.Verify(password, user.PasswordSalt, user.PasswordHash);
+            if (_passwordHasher.Verify(password, user.PasswordSalt, user.PasswordHash))
+            {
+                return user;
+            }
+
+            return null;
         }
+
 
         public void RegisterGuest(UserDTO userDto, BankCardDTO cardDto, string password, string confirmPassword)
         {
@@ -97,6 +105,18 @@ namespace shopBL
 
             _userRepository.update(user); 
             return true;
+        }
+
+        public UserDTO? ValidateCredentials(string login, string password)
+        {
+            var user = Login(login, password);
+
+            if (user == null)
+            {
+                return null;
+            }
+
+            return MapperProvider.Mapper.Map<UserDTO>(user);
         }
     }
 }

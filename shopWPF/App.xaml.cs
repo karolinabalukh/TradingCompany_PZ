@@ -59,6 +59,9 @@ namespace shopWPF
 
             services.AddTransient<IProductRepository, ProductRepository>();
             services.AddTransient<IProductService, ProductService>();
+
+            services.AddSingleton<IUserSession, UserSession>();
+
         }
     }
 }
